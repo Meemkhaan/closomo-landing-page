@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2B Sales Audit - AI-Powered Analysis</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background: #000000;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* AI Aesthetic Elements */
+    .ai-gradient {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    }
+    
+    .ai-gradient-reverse {
+      background: linear-gradient(135deg, #f093fb 0%, #764ba2 50%, #667eea 100%);
+    }
+    
+    .ai-text-gradient {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .neural-bg {
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+    }
+    
+    .circuit-pattern {
+      background-image: 
+        linear-gradient(90deg, rgba(102, 126, 234, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(102, 126, 234, 0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    
+    .ai-card {
+      background: rgba(17, 17, 17, 0.8);
+      border: 1px solid rgba(102, 126, 234, 0.2);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .ai-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    }
+    
+    .ai-card-premium {
+      background: linear-gradient(145deg, rgba(17, 17, 17, 0.9) 0%, rgba(26, 26, 26, 0.9) 100%);
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .ai-card-premium::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    }
+    
+    .ai-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 16px 32px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .ai-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .ai-button:hover::before {
+      left: 100%;
+    }
+    
+    .ai-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+    
+    .ai-button-large {
+      padding: 20px 40px;
+      font-size: 18px;
+      border-radius: 16px;
+    }
+    
+    /* Enhanced Icons and Visual Elements */
+    .icon-container {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .icon-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+    
+    .icon-container:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .stat-badge {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    
+    .progress-ring {
+      width: 80px;
+      height: 80px;
+      position: relative;
+    }
+    
+    .progress-ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    
+    .progress-ring circle {
+      fill: none;
+      stroke-width: 4;
+    }
+    
+    .progress-ring .bg {
+      stroke: rgba(102, 126, 234, 0.2);
+    }
+    
+    .progress-ring .progress {
+      stroke: #667eea;
+      stroke-linecap: round;
+      stroke-dasharray: 251.2;
+      stroke-dashoffset: 251.2;
+      animation: progress 2s ease-out forwards;
+    }
+    
+    @keyframes progress {
+      to {
+        stroke-dashoffset: var(--progress-offset, 125.6);
+      }
+    }
+    
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    
+    .slide-up {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideUp 0.8s ease-out forwards;
+    }
+    
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .slide-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      animation: slideLeft 0.8s ease-out forwards;
+    }
+    
+    @keyframes slideLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .slide-right {
+      opacity: 0;
+      transform: translateX(30px);
+      animation: slideRight 0.8s ease-out forwards;
+    }
+    
+    @keyframes slideRight {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .pulse-glow {
+      animation: pulseGlow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+      to { box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
+    }
+    
+    /* Infinite Scroll */
+    .infinite-scroll {
+      animation: scroll 40s linear infinite;
+    }
+    
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    
+    .testimonial-scroll {
+      animation: scrollTestimonials 60s linear infinite;
+    }
+    
+    @keyframes scrollTestimonials {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-33.33%); }
+    }
+    
+    /* Neural Network Animation */
+    .neural-dots {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    
+    .neural-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #667eea;
+      border-radius: 50%;
+      animation: neuralPulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes neuralPulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .ai-button-large {
+        padding: 16px 32px;
+        font-size: 16px;
+      }
+      
+      .icon-container {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+      }
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #f093fb 100%);
+    }
+  </style>
+</head>
+<body class="bg-black text-white neural-bg">
+  
+  <!-- Neural Network Background Dots -->
+  <div class="neural-dots">
+    <div class="neural-dot" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="neural-dot" style="top: 20%; left: 80%; animation-delay: 0.5s;"></div>
+    <div class="neural-dot" style="top: 40%; left: 20%; animation-delay: 1s;"></div>
+    <div class="neural-dot" style="top: 60%; left: 70%; animation-delay: 1.5s;"></div>
+    <div class="neural-dot" style="top: 80%; left: 30%; animation-delay: 2s;"></div>
+    <div class="neural-dot" style="top: 30%; left: 90%; animation-delay: 2.5s;"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full bg-black/90 backdrop-blur-xl border-b border-gray-800 z-50">
+    <div class="max-w-7xl mx-auto px-8 py-6">
+      <div class="flex justify-center items-center">
+        <div class="text-3xl font-black ai-text-gradient flex items-center">
+          <i class="fas fa-brain mr-3 text-blue-400"></i>
+          SalesAudit
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-32 pb-20 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <div class="fade-in" style="animation-delay: 0.1s;">
+        <div class="stat-badge mb-6">
+          <i class="fas fa-robot mr-2"></i>
+          AI-Powered Analysis
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black mb-8 leading-tight">
+          <span class="ai-text-gradient">Discover Your #1</span><br>
+          Revenue Leak in 5 Minutes
+        </h1>
+      </div>
+      
+      <div class="fade-in" style="animation-delay: 0.3s;">
+        <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+          Get a free sales process audit that reveals exactly what's costing you deals.<br>
+          Professional analysis delivered in 48 hours.
+        </p>
+      </div>
+      
+      <div class="fade-in" style="animation-delay: 0.5s;">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <button class="ai-button ai-button-large pulse-glow">
+            <i class="fas fa-search mr-2"></i>
+            Start My Free Audit
+          </button>
+        </div>
+      </div>
+      
+      <div class="fade-in" style="animation-delay: 0.7s;">
+        <div class="flex flex-wrap justify-center items-center gap-6 mb-12 text-gray-300">
+          <div class="flex items-center">
+            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+            <span>No cost</span>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+            <span>No sales calls</span>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+            <span>No obligation</span>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+            <span>48hr delivery</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fade-in" style="animation-delay: 0.9s;">
+        <div class="ai-card-premium p-8 float">
+          <div class="flex items-center justify-between mb-4">
+            <div class="icon-container ai-gradient">
+              <i class="fas fa-building text-white"></i>
+            </div>
+            <div class="progress-ring">
+              <svg>
+                <circle class="bg" cx="40" cy="40" r="36"></circle>
+                <circle class="progress" cx="40" cy="40" r="36" style="--progress-offset: 37.68;"></circle>
+              </svg>
+            </div>
+          </div>
+          <div class="text-3xl font-bold mb-2 ai-text-gradient">500+</div>
+          <div class="text-gray-400">B2B Companies Audited</div>
+          <div class="text-sm text-blue-400 mt-2">
+            <i class="fas fa-chart-line mr-1"></i>
+            +23% avg. improvement
+          </div>
+        </div>
+        <div class="ai-card-premium p-8 float" style="animation-delay: 0.2s;">
+          <div class="flex items-center justify-between mb-4">
+            <div class="icon-container ai-gradient">
+              <i class="fas fa-chart-line text-white"></i>
+            </div>
+            <div class="progress-ring">
+              <svg>
+                <circle class="bg" cx="40" cy="40" r="36"></circle>
+                <circle class="progress" cx="40" cy="40" r="36" style="--progress-offset: 75.36;"></circle>
+              </svg>
+            </div>
+          </div>
+          <div class="text-3xl font-bold mb-2 ai-text-gradient">23%</div>
+          <div class="text-gray-400">Average Revenue Increase</div>
+          <div class="text-sm text-green-400 mt-2">
+            <i class="fas fa-arrow-up mr-1"></i>
+            +18% close rate
+          </div>
+        </div>
+        <div class="ai-card-premium p-8 float" style="animation-delay: 0.4s;">
+          <div class="flex items-center justify-between mb-4">
+            <div class="icon-container ai-gradient">
+              <i class="fas fa-dollar-sign text-white"></i>
+            </div>
+            <div class="progress-ring">
+              <svg>
+                <circle class="bg" cx="40" cy="40" r="36"></circle>
+                <circle class="progress" cx="40" cy="40" r="36" style="--progress-offset: 50.24;"></circle>
+              </svg>
+            </div>
+          </div>
+          <div class="text-3xl font-bold mb-2 ai-text-gradient">$47K</div>
+          <div class="text-gray-400">Average Recovery</div>
+          <div class="text-sm text-purple-400 mt-2">
+            <i class="fas fa-clock mr-1"></i>
+            Within 90 days
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Agitation Section - Asymmetric Layout -->
+  <section class="py-20 px-6 bg-gray-900 circuit-pattern">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <!-- Left Side: Heading and Subheading -->
+        <div class="slide-left">
+          <div class="stat-badge mb-6">
+            <i class="fas fa-exclamation-triangle mr-2"></i>
+            Critical Issue
+          </div>
+          <h2 class="text-4xl md:text-5xl font-black mb-6">
+            Is Your Sales Process <span class="text-red-400">Bleeding Revenue?</span>
+          </h2>
+          <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
+            Most B2B companies lose <span class="font-bold text-red-400">30-50% of potential revenue</span> due to fixable sales process problems that AI can identify in minutes.
+          </p>
+          <div class="flex items-center text-gray-400 mb-8">
+            <i class="fas fa-brain text-blue-400 mr-3 text-2xl"></i>
+            <span class="text-lg">AI-powered analysis reveals hidden bottlenecks</span>
+          </div>
+          <button class="ai-button ai-button-large">
+            <i class="fas fa-search mr-2"></i>
+            Find My Revenue Leak
+          </button>
+        </div>
+        
+        <!-- Right Side: Problem Cards -->
+        <div class="space-y-6 slide-right">
+          <div class="ai-card-premium p-6 fade-in" style="animation-delay: 0.1s;">
+            <div class="flex items-start">
+              <div class="icon-container ai-gradient mr-4">
+                <i class="fas fa-hourglass-half text-white"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-xl font-bold mb-2">Deals Stalling in Pipeline</h3>
+                <p class="text-gray-300 mb-3">Prospects go dark after initial interest, leaving you wondering what went wrong.</p>
+                <div class="flex items-center justify-between">
+                  <div class="text-sm text-red-400">
+                    <i class="fas fa-clock mr-1"></i>
+                    Avg. 45 days delay
+                  </div>
+                  <div class="text-sm text-blue-400">
+                    <i class="fas fa-percentage mr-1"></i>
+                    67% of deals
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="ai-card-premium p-6 fade-in" style="animation-delay: 0.2s;">
+            <div class="flex items-start">
+              <div class="icon-container ai-gradient mr-4">
+                <i class="fas fa-bullseye text-white"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-xl font-bold mb-2">Missing Sales Targets</h3>
+                <p class="text-gray-300 mb-3">Team works hard but falls short consistently, despite best efforts.</p>
+                <div class="flex items-center justify-between">
+                  <div class="text-sm text-red-400">
+                    <i class="fas fa-target mr-1"></i>
+                    78% miss quota
+                  </div>
+                  <div class="text-sm text-blue-400">
+                    <i class="fas fa-dollar-sign mr-1"></i>
+                    $2.3M avg. loss
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="ai-card-premium p-6 fade-in" style="animation-delay: 0.3s;">
+            <div class="flex items-start">
+              <div class="icon-container ai-gradient mr-4">
+                <i class="fas fa-question-circle text-white"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-xl font-bold mb-2">Unknown Bottlenecks</h3>
+                <p class="text-gray-300 mb-3">Something's broken but can't pinpoint what's causing the revenue leak.</p>
+                <div class="flex items-center justify-between">
+                  <div class="text-sm text-red-400">
+                    <i class="fas fa-search mr-1"></i>
+                    Hidden issues
+                  </div>
+                  <div class="text-sm text-blue-400">
+                    <i class="fas fa-lightbulb mr-1"></i>
+                    AI reveals all
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof Section with Infinite Scroll -->
+  <section class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <div class="stat-badge mb-6">
+          <i class="fas fa-users mr-2"></i>
+          Trusted by Industry Leaders
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black mb-6 ai-text-gradient">Trusted by 500+ Growing Companies</h2>
+      </div>
+      
+      <!-- Infinite Scroll Company Logos -->
+      <div class="overflow-hidden mb-16">
+        <div class="flex infinite-scroll">
+          <div class="flex items-center min-w-max" style="gap: 80px;">
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 80px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb04f090225991bf3a24a_Railspeed.svg" alt="Railspeed" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 120px; height: 35px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb051511b32da09e90d8a_Segment.svg" alt="Segment" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 100px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb05573ca47cb55d6c1a5_Voxel%2520Labs.svg" alt="Voxel Labs" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 110px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb04cf4b95c70d665d220_Polymath.svg" alt="Polymath" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 100px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb0423eb418ef941f0f7b_Hexsmith.svg" alt="Hexsmith" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 90px; height: 25px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb0417a01b10910bf6f39_Goodwell.svg" alt="Goodwell" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 80px; height: 30px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb038090225991bf38369_EasyTax.svg" alt="EasyTax" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 70px; height: 25px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb037f4cce9cb64683591_CoreOS.svg" alt="CoreOS" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 130px; height: 35px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb032dcea757c29ff2cc7_BuildingBlocks.svg" alt="BuildingBlocks" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 90px; height: 35px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb030aaa052b448761f39_Biosynthesis.svg" alt="Biosynthesis" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 100px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb025dfb43eaea30f206_3Portals.svg" alt="3Portals" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 80px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb04f090225991bf3a24a_Railspeed.svg" alt="Railspeed" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 120px; height: 35px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb051511b32da09e90d8a_Segment.svg" alt="Segment" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 100px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb05573ca47cb55d6c1a5_Voxel%2520Labs.svg" alt="Voxel Labs" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 110px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb04cf4b95c70d665d220_Polymath.svg" alt="Polymath" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 100px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb0423eb418ef941f0f7b_Hexsmith.svg" alt="Hexsmith" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 90px; height: 25px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb0417a01b10910bf6f39_Goodwell.svg" alt="Goodwell" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 80px; height: 30px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb038090225991bf38369_EasyTax.svg" alt="EasyTax" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 70px; height: 25px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb037f4cce9cb64683591_CoreOS.svg" alt="CoreOS" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 130px; height: 35px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb032dcea757c29ff2cc7_BuildingBlocks.svg" alt="BuildingBlocks" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 90px; height: 35px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb030aaa052b448761f39_Biosynthesis.svg" alt="Biosynthesis" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity" style="width: 100px; height: 40px;">
+              <img src="https://cdn.prod.website-files.com/6365d860c7b7a7191055eb8a/66eeb025dfb43eaea30f206_3Portals.svg" alt="3Portals" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Infinite Scroll Testimonials -->
+      <div class="overflow-hidden">
+        <div class="flex testimonial-scroll">
+          <div class="flex space-x-8 min-w-max">
+            <!-- Testimonial 1 -->
+            <div class="ai-card-premium p-8 w-96">
+              <div class="flex items-start mb-6">
+                <img src="https://i.pravatar.cc/400?img=47" alt="Sarah Chen" class="w-12 h-12 rounded-full mr-4 object-cover">
+                <div>
+                  <div class="font-bold">Sarah Chen</div>
+                  <div class="text-gray-400 text-sm">VP Sales, TechFlow</div>
+                  <div class="flex text-yellow-400 text-sm mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 mb-4">"Found 3 major leaks in our process. Revenue increased 28% in 90 days."</p>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-green-400">
+                  <i class="fas fa-arrow-up mr-1"></i>
+                  +28% Revenue
+                </span>
+                <span class="text-blue-400">
+                  <i class="fas fa-clock mr-1"></i>
+                  90 days
+                </span>
+              </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div class="ai-card-premium p-8 w-96">
+              <div class="flex items-start mb-6">
+                <img src="https://i.pravatar.cc/400?img=69" alt="Mike Rodriguez" class="w-12 h-12 rounded-full mr-4 object-cover">
+                <div>
+                  <div class="font-bold">Mike Rodriguez</div>
+                  <div class="text-gray-400 text-sm">CEO, DataSync</div>
+                  <div class="flex text-yellow-400 text-sm mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 mb-4">"The audit revealed we were losing deals in discovery. Fixed it immediately."</p>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-green-400">
+                  <i class="fas fa-arrow-up mr-1"></i>
+                  +35% Close Rate
+                </span>
+                <span class="text-blue-400">
+                  <i class="fas fa-clock mr-1"></i>
+                  60 days
+                </span>
+              </div>
+            </div>
+            
+            <!-- Testimonial 3 -->
+            <div class="ai-card-premium p-8 w-96">
+              <div class="flex items-start mb-6">
+                <img src="https://i.pravatar.cc/400?img=44" alt="Lisa Thompson" class="w-12 h-12 rounded-full mr-4 object-cover">
+                <div>
+                  <div class="font-bold">Lisa Thompson</div>
+                  <div class="text-gray-400 text-sm">Sales Director, CloudScale</div>
+                  <div class="flex text-yellow-400 text-sm mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 mb-4">"Professional analysis that actually delivered actionable insights."</p>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-green-400">
+                  <i class="fas fa-arrow-up mr-1"></i>
+                  +42% Efficiency
+                </span>
+                <span class="text-blue-400">
+                  <i class="fas fa-clock mr-1"></i>
+                  45 days
+                </span>
+              </div>
+            </div>
+            
+            <!-- Duplicate testimonials for seamless loop -->
+            <div class="ai-card-premium p-8 w-96">
+              <div class="flex items-start mb-6">
+                <img src="https://i.pravatar.cc/400?img=47" alt="Sarah Chen" class="w-12 h-12 rounded-full mr-4 object-cover">
+                <div>
+                  <div class="font-bold">Sarah Chen</div>
+                  <div class="text-gray-400 text-sm">VP Sales, TechFlow</div>
+                  <div class="flex text-yellow-400 text-sm mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 mb-4">"Found 3 major leaks in our process. Revenue increased 28% in 90 days."</p>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-green-400">
+                  <i class="fas fa-arrow-up mr-1"></i>
+                  +28% Revenue
+                </span>
+                <span class="text-blue-400">
+                  <i class="fas fa-clock mr-1"></i>
+                  90 days
+                </span>
+              </div>
+            </div>
+            
+            <div class="ai-card-premium p-8 w-96">
+              <div class="flex items-start mb-6">
+                <img src="https://i.pravatar.cc/400?img=69" alt="Mike Rodriguez" class="w-12 h-12 rounded-full mr-4 object-cover">
+                <div>
+                  <div class="font-bold">Mike Rodriguez</div>
+                  <div class="text-gray-400 text-sm">CEO, DataSync</div>
+                  <div class="flex text-yellow-400 text-sm mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 mb-4">"The audit revealed we were losing deals in discovery. Fixed it immediately."</p>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-green-400">
+                  <i class="fas fa-arrow-up mr-1"></i>
+                  +35% Close Rate
+                </span>
+                <span class="text-blue-400">
+                  <i class="fas fa-clock mr-1"></i>
+                  60 days
+                </span>
+              </div>
+            </div>
+            
+            <div class="ai-card-premium p-8 w-96">
+              <div class="flex items-start mb-6">
+                <img src="https://i.pravatar.cc/400?img=44" alt="Lisa Thompson" class="w-12 h-12 rounded-full mr-4 object-cover">
+                <div>
+                  <div class="font-bold">Lisa Thompson</div>
+                  <div class="text-gray-400 text-sm">Sales Director, CloudScale</div>
+                  <div class="flex text-yellow-400 text-sm mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 mb-4">"Professional analysis that actually delivered actionable insights."</p>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-green-400">
+                  <i class="fas fa-arrow-up mr-1"></i>
+                  +42% Efficiency
+                </span>
+                <span class="text-blue-400">
+                  <i class="fas fa-clock mr-1"></i>
+                  45 days
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SOLUTION PREVIEW -->
+  <section class="py-20 px-6 bg-gray-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-4xl md:text-5xl font-black mb-6 ai-text-gradient">What You'll Get</h2>
+        <p class="text-xl text-gray-300">Complete analysis delivered in 48 hours</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <!-- Solution Card 1 -->
+        <div class="ai-card-premium p-8 fade-in" style="animation-delay: 0.1s;">
+          <div class="text-blue-400 text-4xl mb-4">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Pinpoint Analysis</h3>
+          <p class="text-gray-300 mb-6">Identify exact revenue leak location with AI-powered insights</p>
+          <ul class="text-gray-400 space-y-2">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Revenue leak identification
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Process bottleneck analysis
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Conversion rate breakdown
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Solution Card 2 -->
+        <div class="ai-card-premium p-8 fade-in" style="animation-delay: 0.2s;">
+          <div class="text-orange-400 text-4xl mb-4">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Quick Wins</h3>
+          <p class="text-gray-300 mb-6">3-5 recommendations for immediate implementation</p>
+          <ul class="text-gray-400 space-y-2">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Actionable insights
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Implementation guide
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Priority ranking
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Solution Card 3 -->
+        <div class="ai-card-premium p-8 fade-in" style="animation-delay: 0.3s;">
+          <div class="text-purple-400 text-4xl mb-4">
+            <i class="fas fa-road"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Strategic Roadmap</h3>
+          <p class="text-gray-300 mb-6">Priority-ranked 30-90 day plan for maximum impact</p>
+          <ul class="text-gray-400 space-y-2">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              30-60-90 day timeline
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Resource allocation
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              ROI projections
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="text-center fade-in" style="animation-delay: 0.4s;">
+        <div class="inline-flex items-center bg-gray-800 px-6 py-3 rounded-full mb-8">
+          <span class="text-blue-400 font-semibold">5-minute assessment</span>
+          <i class="fas fa-arrow-right mx-3 text-gray-400"></i>
+          <span class="text-orange-400 font-semibold">AI analysis</span>
+          <i class="fas fa-arrow-right mx-3 text-gray-400"></i>
+          <span class="text-purple-400 font-semibold">Custom report</span>
+        </div>
+        <br>
+        <a href="#" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors">
+          Get My Revenue Audit →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PROCESS EXPLANATION -->
+  <section class="py-20 px-6 bg-gray-800">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-4xl md:text-5xl font-black mb-6 ai-text-gradient">How It Works</h2>
+        <p class="text-xl text-gray-300">AI-powered analysis that reveals your hidden revenue leaks</p>
+      </div>
+      
+      <!-- Process Flow -->
+      <div class="relative">
+        <!-- Connection Line -->
+        <div class="hidden md:block absolute top-1/2 left-0 right-0 transform -translate-y-1/2 z-0" style="pointer-events: none; margin-top: -40px;">
+          <!-- Main gradient line -->
+          <div class="h-2 bg-gradient-to-r from-blue-500 via-orange-500 to-purple-500 rounded-full shadow-lg"></div>
+          <!-- Animated flow effect -->
+          <div class="absolute top-0 left-0 h-2 bg-gradient-to-r from-white via-yellow-300 to-white opacity-60 rounded-full animate-pulse" style="width: 30%; animation-duration: 3s;"></div>
+          <!-- Connection dots -->
+          <div class="absolute top-1/2 left-1/3 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-blue-400 rounded-full shadow-lg border-2 border-white"></div>
+          <div class="absolute top-1/2 left-2/3 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-orange-400 rounded-full shadow-lg border-2 border-white"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8 relative z-10">
+          <!-- Step 1: Input -->
+          <div class="text-center fade-in" style="animation-delay: 0.1s;">
+            <div class="bg-blue-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg border-4 border-blue-400">
+              <i class="fas fa-clipboard-list text-2xl text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">You Input Data</h3>
+            <p class="text-gray-300 mb-4">Answer 15 questions about your sales process</p>
+            <div class="bg-blue-900 bg-opacity-50 rounded-lg p-4">
+              <p class="text-blue-300 text-sm font-semibold">Takes only <strong class="text-white">5 minutes</strong></p>
+            </div>
+          </div>
+          
+          <!-- Step 2: AI Processing -->
+          <div class="text-center fade-in" style="animation-delay: 0.2s;">
+            <div class="bg-orange-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg border-4 border-orange-400 relative">
+              <i class="fas fa-brain text-2xl text-white"></i>
+              <!-- AI Processing Animation -->
+              <div class="absolute inset-0 rounded-full border-2 border-orange-300 animate-ping opacity-75"></div>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">AI Analyzes</h3>
+            <p class="text-gray-300 mb-4">Our AI system processes your data</p>
+            <div class="bg-orange-900 bg-opacity-50 rounded-lg p-4">
+              <p class="text-orange-300 text-sm font-semibold">Identifies revenue leaks & opportunities</p>
+            </div>
+          </div>
+          
+          <!-- Step 3: Output -->
+          <div class="text-center fade-in" style="animation-delay: 0.3s;">
+            <div class="bg-purple-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg border-4 border-purple-400">
+              <i class="fas fa-chart-line text-2xl text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">You Get Results</h3>
+            <p class="text-gray-300 mb-4">Comprehensive audit report delivered</p>
+            <div class="bg-purple-900 bg-opacity-50 rounded-lg p-4">
+              <p class="text-purple-300 text-sm font-semibold">Within <strong class="text-white">48 hours</strong></p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- AI Features Highlight -->
+        <div class="mt-16 text-center fade-in" style="animation-delay: 0.4s;">
+          <div class="bg-gray-900 bg-opacity-50 rounded-xl p-8 border border-gray-700">
+            <h3 class="text-2xl font-bold mb-6 ai-text-gradient">Powered by Advanced AI</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="flex items-center justify-center">
+                <i class="fas fa-robot text-blue-400 text-2xl mr-3"></i>
+                <span class="text-gray-300">Machine Learning</span>
+              </div>
+              <div class="flex items-center justify-center">
+                <i class="fas fa-chart-bar text-orange-400 text-2xl mr-3"></i>
+                <span class="text-gray-300">Pattern Recognition</span>
+              </div>
+              <div class="flex items-center justify-center">
+                <i class="fas fa-lightbulb text-purple-400 text-2xl mr-3"></i>
+                <span class="text-gray-300">Predictive Insights</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: VALUE STACK -->
+  <section class="py-12 px-6 bg-gray-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-8 fade-in">
+        <h2 class="text-3xl md:text-4xl font-black mb-4 ai-text-gradient">What This AI-Powered Audit is Worth</h2>
+        <p class="text-lg text-gray-300">Professional analysis that would normally cost thousands</p>
+      </div>
+      
+      <!-- Comparison Matrix -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <!-- Traditional Services Column -->
+        <div class="fade-in" style="animation-delay: 0.1s;">
+          <div class="ai-card-premium p-6 h-full">
+            <div class="text-center mb-6">
+              <div class="text-red-400 text-3xl mb-3">
+                <i class="fas fa-dollar-sign"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Traditional Services</h3>
+              <p class="text-gray-400 text-sm">Manual analysis by consultants</p>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-user-tie text-gray-400 mr-3"></i>
+                  <span class="text-gray-300 text-sm">Sales Consultant</span>
+                </div>
+                <span class="text-red-400 font-bold">$500</span>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-chart-line text-gray-400 mr-3"></i>
+                  <span class="text-gray-300 text-sm">Revenue Expert</span>
+                </div>
+                <span class="text-red-400 font-bold">$500</span>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-file-alt text-gray-400 mr-3"></i>
+                  <span class="text-gray-300 text-sm">Process Documentation</span>
+                </div>
+                <span class="text-red-400 font-bold">$500</span>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-clock text-gray-400 mr-3"></i>
+                  <span class="text-gray-300 text-sm">Time Investment</span>
+                </div>
+                <span class="text-red-400 font-bold">$300</span>
+              </div>
+              
+              <div class="border-t border-gray-700 pt-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-bold text-gray-300">Total Value</span>
+                  <span class="text-xl font-bold text-red-400">$1,800</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- AI-Powered Service Column -->
+        <div class="fade-in" style="animation-delay: 0.2s;">
+          <div class="ai-card-premium p-6 h-full border-2 border-green-500 relative overflow-hidden">
+            <!-- Highlight Badge -->
+            <div class="absolute top-0 right-0 bg-green-500 text-white px-3 py-1 rounded-bl-lg font-bold text-sm">
+              RECOMMENDED
+            </div>
+            
+            <div class="text-center mb-6">
+              <div class="text-green-400 text-3xl mb-3">
+                <i class="fas fa-robot"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">AI-Powered Audit</h3>
+              <p class="text-gray-400 text-sm">Advanced machine learning analysis</p>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="flex items-center justify-between p-3 bg-green-900 bg-opacity-30 rounded-lg border border-green-500">
+                <div class="flex items-center">
+                  <i class="fas fa-brain text-green-400 mr-3"></i>
+                  <span class="text-gray-300 text-sm">AI Analysis</span>
+                </div>
+                <span class="text-green-400 font-bold">FREE</span>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-green-900 bg-opacity-30 rounded-lg border border-green-500">
+                <div class="flex items-center">
+                  <i class="fas fa-chart-bar text-green-400 mr-3"></i>
+                  <span class="text-gray-300 text-sm">Pattern Recognition</span>
+                </div>
+                <span class="text-green-400 font-bold">FREE</span>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-green-900 bg-opacity-30 rounded-lg border border-green-500">
+                <div class="flex items-center">
+                  <i class="fas fa-lightbulb text-green-400 mr-3"></i>
+                  <span class="text-gray-300 text-sm">Predictive Insights</span>
+                </div>
+                <span class="text-green-400 font-bold">FREE</span>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-green-900 bg-opacity-30 rounded-lg border border-green-500">
+                <div class="flex items-center">
+                  <i class="fas fa-rocket text-green-400 mr-3"></i>
+                  <span class="text-gray-300 text-sm">5-Minute Setup</span>
+                </div>
+                <span class="text-green-400 font-bold">FREE</span>
+              </div>
+              
+              <div class="border-t border-green-500 pt-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-bold text-gray-300">Your Investment</span>
+                  <span class="text-2xl font-bold text-green-400">FREE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Value Proposition -->
+      <div class="text-center fade-in" style="animation-delay: 0.3s;">
+        <div class="bg-gradient-to-r from-green-500 to-blue-500 rounded-xl p-6 mb-6">
+          <h3 class="text-xl font-bold text-white mb-3">Save $1,800 with AI-Powered Analysis</h3>
+          <p class="text-white opacity-90 text-sm">No cost • No obligation • No sales calls</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="flex items-center justify-center">
+            <i class="fas fa-shield-alt text-green-400 text-xl mr-2"></i>
+            <span class="text-gray-300 text-sm">100% Free</span>
+          </div>
+          <div class="flex items-center justify-center">
+            <i class="fas fa-bolt text-blue-400 text-xl mr-2"></i>
+            <span class="text-gray-300 text-sm">5-Minute Setup</span>
+          </div>
+          <div class="flex items-center justify-center">
+            <i class="fas fa-robot text-purple-400 text-xl mr-2"></i>
+            <span class="text-gray-300 text-sm">AI-Powered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: URGENCY/SCARCITY -->
+  <section class="py-16 px-6 bg-gradient-to-r from-red-900 via-orange-900 to-red-900 relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 left-10 w-20 h-20 bg-red-500 rounded-full animate-pulse"></div>
+      <div class="absolute top-20 right-20 w-16 h-16 bg-orange-500 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+      <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-red-400 rounded-full animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+    
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <div class="fade-in" style="animation-delay: 0.1s;">
+        <div class="inline-flex items-center bg-red-600 bg-opacity-50 px-4 py-2 rounded-full mb-6">
+          <i class="fas fa-exclamation-triangle text-yellow-300 mr-2"></i>
+          <span class="text-white font-semibold text-sm">LIMITED TIME OFFER</span>
+        </div>
+        
+        <h2 class="text-4xl md:text-5xl font-black mb-6 text-white">AI-Powered Audits: Limited Availability</h2>
+        <p class="text-xl text-gray-200 mb-8">We're testing our advanced AI system with 50 companies this month</p>
+        
+        <!-- Countdown Timer -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white bg-opacity-10 rounded-lg p-6 border border-red-400">
+            <div class="text-4xl font-bold text-white mb-2">37</div>
+            <p class="text-gray-200 text-sm">Spots Left</p>
+          </div>
+          <div class="bg-white bg-opacity-10 rounded-lg p-6 border border-orange-400">
+            <div class="text-4xl font-bold text-white mb-2">48</div>
+            <p class="text-gray-200 text-sm">Hours Delivery</p>
+          </div>
+          <div class="bg-white bg-opacity-10 rounded-lg p-6 border border-red-400">
+            <div class="text-4xl font-bold text-white mb-2">5</div>
+            <p class="text-gray-200 text-sm">Minutes Setup</p>
+          </div>
+        </div>
+        
+        <!-- AI Testing Message -->
+        <div class="bg-gradient-to-r from-red-600 to-orange-600 rounded-xl p-6 mb-8">
+          <div class="flex items-center justify-center mb-4">
+            <i class="fas fa-robot text-2xl text-white mr-3"></i>
+            <h3 class="text-xl font-bold text-white">Testing Our New AI Analysis System</h3>
+          </div>
+          <p class="text-gray-100 mb-4">Get access to our advanced machine learning algorithms that normally cost thousands</p>
+          <div class="flex flex-wrap justify-center gap-4 text-sm">
+            <span class="flex items-center text-gray-200">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Pattern Recognition
+            </span>
+            <span class="flex items-center text-gray-200">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Predictive Analytics
+            </span>
+            <span class="flex items-center text-gray-200">
+              <i class="fas fa-check text-green-400 mr-2"></i>
+              Revenue Optimization
+            </span>
+          </div>
+        </div>
+        
+        <!-- Urgency CTA -->
+        <div class="space-y-4">
+          <button class="ai-button ai-button-large bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-300">
+            <i class="fas fa-rocket mr-2"></i>
+            Claim Your AI-Powered Audit Now
+          </button>
+          
+          <div class="flex items-center justify-center text-gray-300 text-sm">
+            <i class="fas fa-shield-alt mr-2"></i>
+            <span>No credit card required • No obligation • 100% Free</span>
+          </div>
+        </div>
+        
+        <!-- Social Proof -->
+        <div class="mt-8 pt-6 border-t border-red-400 border-opacity-30">
+          <p class="text-gray-300 text-sm mb-2">Already claimed by 213 companies this month</p>
+          <div class="flex justify-center items-center space-x-2">
+            <div class="flex -space-x-2">
+              <img src="https://i.pravatar.cc/32?img=1" alt="User" class="w-8 h-8 rounded-full border-2 border-red-900">
+              <img src="https://i.pravatar.cc/32?img=2" alt="User" class="w-8 h-8 rounded-full border-2 border-red-900">
+              <img src="https://i.pravatar.cc/32?img=3" alt="User" class="w-8 h-8 rounded-full border-2 border-red-900">
+              <img src="https://i.pravatar.cc/32?img=4" alt="User" class="w-8 h-8 rounded-full border-2 border-red-900">
+            </div>
+            <span class="text-gray-400 text-xs">+209 more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: FAQ -->
+  <section class="py-16 px-6 bg-gray-800">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 fade-in">
+        <h2 class="text-4xl md:text-5xl font-black mb-6 ai-text-gradient">Frequently Asked Questions</h2>
+        <p class="text-xl text-gray-300">Everything you need to know about your AI-powered audit</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- FAQ Column 1 -->
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="ai-card-premium p-6 fade-in hover:shadow-lg transition-all duration-300 cursor-pointer" style="animation-delay: 0.1s;" onclick="toggleFAQ(this)">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <i class="fas fa-file-alt text-blue-400 mr-3 text-xl"></i>
+                <h3 class="text-lg font-bold">What exactly will I receive?</h3>
+              </div>
+              <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </div>
+            <div class="mt-4 text-gray-300 text-sm hidden">
+              <p class="mb-3">You'll receive a comprehensive 10-15 page AI-generated report including:</p>
+              <ul class="space-y-2 ml-4">
+                <li class="flex items-center">
+                  <i class="fas fa-brain text-blue-400 mr-2"></i>
+                  <span>AI-powered revenue leak identification</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-chart-line text-green-400 mr-2"></i>
+                  <span>Detailed process analysis with metrics</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-lightbulb text-orange-400 mr-2"></i>
+                  <span>Actionable recommendations prioritized by impact</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-road text-purple-400 mr-2"></i>
+                  <span>30-60-90 day implementation roadmap</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- FAQ 2 -->
+          <div class="ai-card-premium p-6 fade-in hover:shadow-lg transition-all duration-300 cursor-pointer" style="animation-delay: 0.2s;" onclick="toggleFAQ(this)">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <i class="fas fa-clock text-orange-400 mr-3 text-xl"></i>
+                <h3 class="text-lg font-bold">How long does this take?</h3>
+              </div>
+              <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </div>
+            <div class="mt-4 text-gray-300 text-sm hidden">
+              <div class="grid grid-cols-2 gap-4 mb-3">
+                <div class="bg-blue-900 bg-opacity-30 p-3 rounded-lg">
+                  <div class="text-blue-400 font-bold text-lg">5 minutes</div>
+                  <div class="text-xs">Assessment time</div>
+                </div>
+                <div class="bg-green-900 bg-opacity-30 p-3 rounded-lg">
+                  <div class="text-green-400 font-bold text-lg">48 hours</div>
+                  <div class="text-xs">Delivery time</div>
+                </div>
+              </div>
+              <p>Our AI system processes your data instantly and delivers comprehensive insights within 48 hours.</p>
+            </div>
+          </div>
+          
+          <!-- FAQ 3 -->
+          <div class="ai-card-premium p-6 fade-in hover:shadow-lg transition-all duration-300 cursor-pointer" style="animation-delay: 0.3s;" onclick="toggleFAQ(this)">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <i class="fas fa-shield-alt text-green-400 mr-3 text-xl"></i>
+                <h3 class="text-lg font-bold">Is this really free?</h3>
+              </div>
+              <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </div>
+            <div class="mt-4 text-gray-300 text-sm hidden">
+              <div class="bg-green-900 bg-opacity-30 p-4 rounded-lg mb-3">
+                <div class="text-center">
+                  <div class="text-green-400 font-bold text-2xl mb-2">100% FREE</div>
+                  <div class="text-green-300 text-sm">No hidden costs • No obligations • No sales calls</div>
+                </div>
+              </div>
+              <p>We're testing our new AI analysis system and offering free audits to gather feedback. No strings attached.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- FAQ Column 2 -->
+        <div class="space-y-4">
+          <!-- FAQ 4 -->
+          <div class="ai-card-premium p-6 fade-in hover:shadow-lg transition-all duration-300 cursor-pointer" style="animation-delay: 0.4s;" onclick="toggleFAQ(this)">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <i class="fas fa-robot text-purple-400 mr-3 text-xl"></i>
+                <h3 class="text-lg font-bold">How does the AI work?</h3>
+              </div>
+              <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </div>
+            <div class="mt-4 text-gray-300 text-sm hidden">
+              <p class="mb-3">Our AI system uses advanced machine learning to analyze your sales process:</p>
+              <div class="space-y-2">
+                <div class="flex items-center">
+                  <i class="fas fa-brain text-purple-400 mr-2"></i>
+                  <span>Pattern recognition across thousands of sales processes</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-chart-bar text-blue-400 mr-2"></i>
+                  <span>Predictive analytics to identify revenue opportunities</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-lightbulb text-orange-400 mr-2"></i>
+                  <span>Intelligent recommendations based on industry best practices</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- FAQ 5 -->
+          <div class="ai-card-premium p-6 fade-in hover:shadow-lg transition-all duration-300 cursor-pointer" style="animation-delay: 0.5s;" onclick="toggleFAQ(this)">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <i class="fas fa-handshake text-blue-400 mr-3 text-xl"></i>
+                <h3 class="text-lg font-bold">What happens after the audit?</h3>
+              </div>
+              <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </div>
+            <div class="mt-4 text-gray-300 text-sm hidden">
+              <p class="mb-3">You'll receive your comprehensive report with:</p>
+              <ul class="space-y-2 ml-4">
+                <li>• No pressure to buy anything</li>
+                <li>• No follow-up sales calls</li>
+                <li>• Complete ownership of the insights</li>
+                <li>• Option to implement recommendations yourself</li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- FAQ 6 -->
+          <div class="ai-card-premium p-6 fade-in hover:shadow-lg transition-all duration-300 cursor-pointer" style="animation-delay: 0.6s;" onclick="toggleFAQ(this)">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <i class="fas fa-lock text-red-400 mr-3 text-xl"></i>
+                <h3 class="text-lg font-bold">Do you sell my information?</h3>
+              </div>
+              <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </div>
+            <div class="mt-4 text-gray-300 text-sm hidden">
+              <div class="bg-red-900 bg-opacity-30 p-4 rounded-lg mb-3">
+                <div class="text-center">
+                  <i class="fas fa-ban text-red-400 text-2xl mb-2"></i>
+                  <div class="text-red-300 font-bold">NEVER</div>
+                </div>
+              </div>
+              <p>Your data is used solely for generating your personalized report. We never sell, share, or use your information for any other purpose.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Additional AI Info -->
+      <div class="mt-12 text-center fade-in" style="animation-delay: 0.7s;">
+        <div class="bg-gradient-to-r from-blue-900 to-purple-900 rounded-xl p-8">
+          <div class="flex items-center justify-center mb-4">
+            <i class="fas fa-robot text-3xl text-blue-400 mr-4"></i>
+            <h3 class="text-2xl font-bold text-white">Powered by Advanced AI</h3>
+          </div>
+          <p class="text-gray-300 mb-6">Our machine learning algorithms analyze thousands of sales processes to deliver insights that would normally cost thousands of dollars.</p>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="flex items-center justify-center">
+              <i class="fas fa-brain text-blue-400 text-xl mr-2"></i>
+              <span class="text-gray-300">Machine Learning</span>
+            </div>
+            <div class="flex items-center justify-center">
+              <i class="fas fa-chart-line text-green-400 text-xl mr-2"></i>
+              <span class="text-gray-300">Predictive Analytics</span>
+            </div>
+            <div class="flex items-center justify-center">
+              <i class="fas fa-lightbulb text-orange-400 text-xl mr-2"></i>
+              <span class="text-gray-300">Intelligent Insights</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleFAQ(element) {
+      const content = element.querySelector('div:last-child');
+      const icon = element.querySelector('.fa-chevron-down');
+      
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        content.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+  </script>
+
+  <!-- Final CTA Section -->
+  <section class="py-20 px-6 bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-20 left-20 w-32 h-32 bg-blue-500 rounded-full animate-pulse"></div>
+      <div class="absolute bottom-20 right-20 w-24 h-24 bg-purple-500 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+      <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full animate-pulse opacity-50" style="animation-delay: 2s;"></div>
+    </div>
+    
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <div class="fade-in" style="animation-delay: 0.1s;">
+        <div class="inline-flex items-center bg-gradient-to-r from-blue-500 to-purple-500 px-6 py-3 rounded-full mb-8">
+          <i class="fas fa-robot mr-2 text-white"></i>
+          <span class="text-white font-bold">AI-POWERED ANALYSIS</span>
+        </div>
+        
+        <h2 class="text-5xl md:text-6xl font-black mb-6 ai-text-gradient">Ready to Unlock Your Hidden Revenue?</h2>
+        <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">Join 500+ companies who've discovered their revenue leaks using our advanced AI analysis system</p>
+      </div>
+      
+      <!-- Main CTA Card -->
+      <div class="ai-card-premium p-8 max-w-3xl mx-auto fade-in relative overflow-hidden" style="animation-delay: 0.2s;">
+        <!-- AI Processing Animation -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full opacity-20 animate-pulse"></div>
+        
+        <div class="relative z-10">
+          <div class="flex items-center justify-center mb-6">
+            <i class="fas fa-brain text-4xl text-blue-400 mr-4"></i>
+            <h3 class="text-3xl font-bold">Start Your AI-Powered Audit Today</h3>
+          </div>
+          
+          <p class="text-gray-300 mb-8 text-lg">5 minutes could save you thousands in lost revenue</p>
+          
+          <!-- Feature Grid -->
+          <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="flex items-center justify-center">
+              <i class="fas fa-bolt text-yellow-400 text-2xl mr-3"></i>
+              <span class="text-gray-300">5-Minute Setup</span>
+            </div>
+            <div class="flex items-center justify-center">
+              <i class="fas fa-robot text-blue-400 text-2xl mr-3"></i>
+              <span class="text-gray-300">AI Analysis</span>
+            </div>
+            <div class="flex items-center justify-center">
+              <i class="fas fa-clock text-green-400 text-2xl mr-3"></i>
+              <span class="text-gray-300">48-Hour Delivery</span>
+            </div>
+          </div>
+          
+          <!-- Primary CTA -->
+          <button class="ai-button ai-button-large bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 transform hover:scale-105 transition-all duration-300 mb-6 w-full md:w-auto">
+            <i class="fas fa-rocket mr-2"></i>
+            Start My AI-Powered Audit Now
+          </button>
+          
+          <!-- Trust Indicators -->
+          <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400 mb-6">
+            <div class="flex items-center">
+              <i class="fas fa-shield-alt text-green-400 mr-2"></i>
+              <span>100% Free</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-ban text-red-400 mr-2"></i>
+              <span>No Obligation</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-lock text-blue-400 mr-2"></i>
+              <span>Data Protected</span>
+            </div>
+          </div>
+          
+          <!-- Social Proof -->
+          <div class="border-t border-gray-700 pt-6">
+            <p class="text-gray-400 text-sm mb-3">Trusted by industry leaders</p>
+            <div class="flex justify-center items-center space-x-4">
+              <div class="flex -space-x-2">
+                <img src="https://i.pravatar.cc/32?img=1" alt="User" class="w-8 h-8 rounded-full border-2 border-gray-700">
+                <img src="https://i.pravatar.cc/32?img=2" alt="User" class="w-8 h-8 rounded-full border-2 border-gray-700">
+                <img src="https://i.pravatar.cc/32?img=3" alt="User" class="w-8 h-8 rounded-full border-2 border-gray-700">
+                <img src="https://i.pravatar.cc/32?img=4" alt="User" class="w-8 h-8 rounded-full border-2 border-gray-700">
+                <img src="https://i.pravatar.cc/32?img=5" alt="User" class="w-8 h-8 rounded-full border-2 border-gray-700">
+              </div>
+              <span class="text-gray-500 text-xs">+495 more companies</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Additional AI Benefits -->
+      <div class="mt-12 grid md:grid-cols-3 gap-8 fade-in" style="animation-delay: 0.3s;">
+        <div class="text-center">
+          <div class="bg-blue-900 bg-opacity-30 rounded-lg p-6">
+            <i class="fas fa-chart-line text-blue-400 text-3xl mb-4"></i>
+            <h4 class="text-lg font-bold mb-2">Revenue Leak Detection</h4>
+            <p class="text-gray-300 text-sm">AI identifies hidden revenue opportunities in your sales process</p>
+          </div>
+        </div>
+        
+        <div class="text-center">
+          <div class="bg-purple-900 bg-opacity-30 rounded-lg p-6">
+            <i class="fas fa-lightbulb text-purple-400 text-3xl mb-4"></i>
+            <h4 class="text-lg font-bold mb-2">Actionable Insights</h4>
+            <p class="text-gray-300 text-sm">Get specific recommendations to optimize your sales funnel</p>
+          </div>
+        </div>
+        
+        <div class="text-center">
+          <div class="bg-green-900 bg-opacity-30 rounded-lg p-6">
+            <i class="fas fa-rocket text-green-400 text-3xl mb-4"></i>
+            <h4 class="text-lg font-bold mb-2">Quick Implementation</h4>
+            <p class="text-gray-300 text-sm">Start seeing results within days, not months</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 px-6 border-t border-gray-800 bg-gray-900">
+    <div class="max-w-6xl mx-auto">
+      <!-- Main Footer Content -->
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <!-- Company Info -->
+        <div class="md:col-span-2">
+          <div class="flex items-center mb-6">
+            <i class="fas fa-brain text-3xl text-blue-400 mr-3"></i>
+            <div>
+              <div class="text-2xl font-bold ai-text-gradient">SalesAudit</div>
+              <div class="text-gray-400 text-sm">AI-Powered Revenue Optimization</div>
+            </div>
+          </div>
+          <p class="text-gray-300 mb-6 max-w-md">
+            Advanced AI technology that identifies revenue leaks and optimization opportunities in your sales process. 
+            Trusted by 500+ companies worldwide.
+          </p>
+          <div class="flex space-x-4">
+            <div class="flex items-center text-gray-400">
+              <i class="fas fa-robot text-blue-400 mr-2"></i>
+              <span class="text-sm">AI-Powered</span>
+            </div>
+            <div class="flex items-center text-gray-400">
+              <i class="fas fa-shield-alt text-green-400 mr-2"></i>
+              <span class="text-sm">100% Free</span>
+            </div>
+            <div class="flex items-center text-gray-400">
+              <i class="fas fa-clock text-orange-400 mr-2"></i>
+              <span class="text-sm">48hr Delivery</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">AI Features</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Case Studies</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Support</a></li>
+          </ul>
+        </div>
+        
+        <!-- AI Technology -->
+        <div>
+          <h4 class="text-white font-bold mb-4">AI Technology</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Machine Learning</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Pattern Recognition</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Predictive Analytics</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Revenue Optimization</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Process Analysis</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- AI Stats Section -->
+      <div class="bg-gray-800 rounded-xl p-8 mb-8">
+        <div class="grid md:grid-cols-4 gap-6 text-center">
+          <div>
+            <div class="text-3xl font-bold text-blue-400 mb-2">500+</div>
+            <div class="text-gray-400 text-sm">Companies Audited</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-green-400 mb-2">$2.1M</div>
+            <div class="text-gray-400 text-sm">Revenue Recovered</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-purple-400 mb-2">23%</div>
+            <div class="text-gray-400 text-sm">Avg. Revenue Increase</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-orange-400 mb-2">48hr</div>
+            <div class="text-gray-400 text-sm">Average Delivery</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact & Legal -->
+      <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-gray-700">
+        <div class="flex flex-col md:flex-row items-center gap-6 text-gray-400 text-sm mb-4 md:mb-0">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+          <a href="#" class="hover:text-white transition-colors">GDPR Compliance</a>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <a href="mailto:audit@salesaudit.com" class="flex items-center text-gray-400 hover:text-white transition-colors">
+            <i class="fas fa-envelope mr-2"></i>
+            <span>audit@salesaudit.com</span>
+          </a>
+          <a href="tel:+1-555-AUDIT" class="flex items-center text-gray-400 hover:text-white transition-colors">
+            <i class="fas fa-phone mr-2"></i>
+            <span>+1-555-AUDIT</span>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Copyright -->
+      <div class="text-center pt-6 border-t border-gray-700 mt-6">
+        <p class="text-gray-500 text-sm">
+          © 2024 SalesAudit. All rights reserved. | 
+          <span class="text-blue-400">Powered by Advanced AI Technology</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating CTA Button -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button class="ai-button rounded-full w-16 h-16 flex items-center justify-center shadow-lg pulse-glow">
+      <i class="fas fa-search text-xl"></i>
+    </button>
+  </div>
+
+  <script>
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationDelay = entry.target.style.animationDelay || '0s';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all animated elements
+    document.addEventListener('DOMContentLoaded', () => {
+      const animatedElements = document.querySelectorAll('.fade-in, .slide-up, .slide-left, .slide-right');
+      animatedElements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html> 
